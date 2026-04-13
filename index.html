@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Super Cool UI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🌈 Animated Background */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff6b6b, #6c5ce7, #00cec9, #ffeaa7);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* 🌙 Dark Mode Toggle */
+#dark {
+  display: none;
+}
+
+.wrapper {
+  width: 320px;
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.15);
+  text-align: center;
+  color: white;
+  transition: 0.5s;
+}
+
+#dark:checked ~ .wrapper {
+  background: rgba(0,0,0,0.6);
+}
+
+/* 🎯 Title */
+h1 {
+  margin-bottom: 20px;
+}
+
+/* 🔘 Buttons */
+.btn {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+/* Different button styles */
+.btn1 { background: #ff7675; }
+.btn2 { background: #74b9ff; }
+.btn3 { background: #55efc4; color: #222; }
+.btn4 { background: #a29bfe; }
+
+/* Hover effects */
+.btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Click animation */
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* ✨ Toggle hidden message */
+#show {
+  display: none;
+}
+
+.message {
+  margin-top: 15px;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+#show:checked ~ .wrapper .message {
+  opacity: 1;
+}
+
+/* 🌙 Toggle button */
+.toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: black;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<input type="checkbox" id="dark">
+<label for="dark" class="toggle">🌙 Dark</label>
+
+<input type="checkbox" id="show">
+
+<div class="wrapper">
+  <h1>🔥 Cool UI</h1>
+
+  <button class="btn btn1">Button 1</button>
+  <button class="btn btn2">Button 2</button>
+  <button class="btn btn3">Button 3</button>
+  <button class="btn btn4">Button 4</button>
+
+  <label for="show" class="btn btn2">Show Message</label>
+
+  <div class="message">🎉 You unlocked something cool!</div>
+</div>
+
+</body>
+</html>
